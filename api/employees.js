@@ -1,12 +1,24 @@
 import app from "#app";
-import express from "express";
-import employees from "#db/employees";
+import express, { json } from "express";
+import employees, { createEmployee } from "#db/employees";
 
 const router = express.Router();
 
-router.route("/").get((req, res) => {
-  res.send(employees);
-});
+router
+  .route("/")
+  .get((req, res) => {
+    res.send(employees);
+  })
+  .post((req, res) => {
+    console.log("REQ BODY", req.body);
+    if (!req.body?.name) {
+      const errorMsg = !req.body ? "Body not given" : "Name in body not given";
+      res.status(400).send(errorMsg);
+    } else {
+      const newEmployee = createEmployee(req.body.name);
+      res.status(201).send(newEmployee);
+    }
+  });
 
 // Note: this middleware has to come first! Otherwise, Express will treat
 // "random" as the argument to the `id` parameter of /employees/:id.

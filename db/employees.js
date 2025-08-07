@@ -11,10 +11,10 @@ const employees = [
   { id: 10, name: "Gwen Grollmann" },
 ];
 
-export function createEmployee(text) {
+export function createEmployee(name) {
   const newEmployee = {
     id: employees[employees.length - 1].id + 1,
-    text: text,
+    name: name,
   };
   employees.push(newEmployee);
   return newEmployee;
