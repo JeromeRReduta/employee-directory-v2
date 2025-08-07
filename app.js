@@ -32,3 +32,7 @@ app.route("/employees/:id").get((req, res) => {
 
   res.send(employee);
 });
+
+app.use((err, req, res, next) =>
+  res.status(err.code || 500).send(err.message ?? "It borken")
+);
